@@ -58,7 +58,8 @@ public class AuthController {
                 usuario.getUsuario(),
                 usuario.getPapel().name(),
                 usuario.getEmpresa().getId(),
-                usuario.getEmpresa().getNome()
+                usuario.getEmpresa().getNome(),
+                usuario.getEmpresa().getCoresNome()
         );
     }
 }

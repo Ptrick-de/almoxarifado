@@ -1,11 +1,13 @@
 -- ============================================================================
--- Empresas (tenants). Renomeie para o nome real de cada empresa quando for
--- usar de verdade, por exemplo:
---   UPDATE empresas SET nome = 'Nome Real da Empresa' WHERE id = 1;
+-- Empresas (tenants). cores_nome: uma cor pinta o nome todo; duas cores (separadas
+-- por vírgula) pintam a primeira palavra e o restante.
+-- Para mudar num banco que já existe (o INSERT IGNORE abaixo não atualiza):
+--   UPDATE empresas SET nome = 'Promotec', cores_nome = '#1D5FBF' WHERE id = 1;
+--   UPDATE empresas SET nome = 'Aços Planos', cores_nome = '#D0222B,#111111' WHERE id = 2;
 -- ============================================================================
-INSERT IGNORE INTO empresas (id, nome, ativa) VALUES
-(1, 'Empresa Demonstração 1', true),
-(2, 'Empresa Demonstração 2', true);
+INSERT IGNORE INTO empresas (id, nome, ativa, cores_nome) VALUES
+(1, 'Promotec', true, '#1D5FBF'),
+(2, 'Aços Planos', true, '#D0222B,#111111');
 
 -- ============================================================================
 -- Usuários administradores padrão — um por empresa.

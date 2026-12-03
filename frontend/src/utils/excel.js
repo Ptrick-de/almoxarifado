@@ -7,6 +7,8 @@ const COR_FAIXA = 'FFF5F6F8'
 const COR_BORDA = 'FFD5D9DF'
 const COR_TITULO = 'FF9A4A00'
 
+function argb(hex) { return `FF${hex.replace('#', '').toUpperCase()}` }
+
 // "2026-11-10T14:30:00" ou "2026-11-10" -> Date que o Excel mostra exatamente nesse horário
 // (o Excel não tem fuso: guardamos os mesmos números da tela dentro de um Date em UTC).
 export function paraDataExcel(valor) {
@@ -47,7 +49,7 @@ function celulaPreenchida(cor) {
  *  linhas       array de objetos; datas devem vir como Date (use paraDataExcel)
  *  totais       { chave: 'soma' } opcional: linha de total no fim
  */
-export async function baixarExcel({ arquivo, aba, titulo, subtitulo = [], colunas, linhas, totais = null }) {
+export async function baixarExcel({ arquivo, aba, titulo, subtitulo = [], colunas, linhas, totais = null, cores = [] }) {
   const ExcelJS = (await import('exceljs')).default
   const wb = new ExcelJS.Workbook()
   wb.creator = 'Almoxarifado'
@@ -62,8 +64,19 @@ export async function baixarExcel({ arquivo, aba, titulo, subtitulo = [], coluna
   // ---- Título e subtítulos
   ws.mergeCells(1, 1, 1, n)
   const t = ws.getCell(1, 1)
-  t.value = titulo
-  t.font = { name: 'Calibri', size: 18, bold: true, color: { argb: COR_TITULO } }
+  const corTitulo = cores[0] ? argb(cores[0]) : COR_TITULO
+  const fonteTitulo = { name: 'Calibri', size: 18, bold: true }
+  const espaco = titulo.indexOf(' ')
+  if (cores[1] && espaco > 0) {
+    // Marca com duas cores: primeira palavra na primeira cor, o resto na segunda.
+    t.value = { richText: [
+      { text: titulo.slice(0, espaco), font: { ...fonteTitulo, color: { argb: corTitulo } } },
+      { text: titulo.slice(espaco), font: { ...fonteTitulo, color: { argb: argb(cores[1]) } } },
+    ] }
+  } else {
+    t.value = titulo
+    t.font = { ...fonteTitulo, color: { argb: corTitulo } }
+  }
   t.alignment = { vertical: 'middle' }
   ws.getRow(1).height = 30
   let linha = 2
@@ -86,7 +99,7 @@ export async function baixarExcel({ arquivo, aba, titulo, subtitulo = [], coluna
     cel.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } }
     cel.fill = celulaPreenchida(COR_CABECALHO)
     cel.alignment = { vertical: 'middle', horizontal: alinhamentoPadrao(c), indent: alinhamentoPadrao(c) === 'center' ? 0 : 1, wrapText: true }
-    cel.border = { bottom: { style: 'medium', color: { argb: 'FFE08A2E' } } }
+    cel.border = { bottom: { style: 'medium', color: { argb: cores[0] ? argb(cores[0]) : 'FFE08A2E' } } }
   })
   cab.height = 26
 

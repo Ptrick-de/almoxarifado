@@ -194,3 +194,12 @@ A biblioteca `exceljs` só é carregada quando alguém clica em exportar. Depois
   O tempo pode ser mudado criando `frontend/.env` com `VITE_INATIVIDADE_MINUTOS=10`.
 - **No servidor:** o token de login vale **30 minutos** (`jwt.expiracao-minutos`) e é trocado por um novo a cada uso (cabeçalho `X-Novo-Token`, a cada 5 minutos de uso). Quem para de usar tem o token vencido mesmo que o navegador seja manipulado.
 - Ao ser desconectado, o login mostra "Sua sessão foi encerrada por inatividade".
+
+## Nome e cores da empresa
+
+Cada empresa pode ter as cores do nome (coluna `empresas.cores_nome`): uma cor `#RRGGBB` pinta o nome todo; duas cores separadas por vírgula pintam a primeira palavra e o restante. O nome aparece colorido numa placa branca no topo do menu, no cabeçalho da Ficha de Entrega e do Termo de Empréstimo e no título das planilhas Excel. Sem cores cadastradas, tudo continua como antes.
+
+```sql
+UPDATE empresas SET nome = 'Promotec',    cores_nome = '#1D5FBF'         WHERE id = 1;
+UPDATE empresas SET nome = 'Aços Planos', cores_nome = '#D0222B,#111111' WHERE id = 2;
+```

@@ -20,6 +20,7 @@ export function AuthProvider({ children }) {
             usuario: dados.usuario,
             papel: dados.papel,
             empresaNome: dados.empresa?.nome,
+            empresaCores: dados.empresa?.coresNome,
           })
         } catch (_) {
           setToken(null)
@@ -52,6 +53,7 @@ export function AuthProvider({ children }) {
       usuario: resposta.usuario,
       papel: resposta.papel,
       empresaNome: resposta.empresaNome,
+      empresaCores: resposta.empresaCores,
     })
   }
 

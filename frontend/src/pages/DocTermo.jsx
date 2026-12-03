@@ -1,3 +1,4 @@
+import NomeEmpresa from '../components/NomeEmpresa.jsx'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, mensagemDeErro } from '../api/api.js'
@@ -25,7 +26,7 @@ export default function DocTermo() {
       {emp && (
         <div className="doc-folha">
           <div className="doc-cabecalho">
-            <div className="doc-empresa">{usuario?.empresaNome}</div>
+            <div className="doc-empresa"><NomeEmpresa nome={usuario?.empresaNome} cores={usuario?.empresaCores} /></div>
             <div>
               <div className="doc-titulo">Termo de Empréstimo</div>
               <div className="doc-numero">Nº {String(emp.id).padStart(6, '0')}</div>

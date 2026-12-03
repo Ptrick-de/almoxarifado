@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { api, mensagemDeErro } from '../api/api.js'
 import Filtros from '../components/Filtros.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
+import { lerCores } from '../utils/marca.js'
 import {
   baixarExcel, paraDataExcel, COR_TIPO, COR_SITUACAO_MATERIAL, COR_SITUACAO_EMPRESTIMO,
 } from '../utils/excel.js'
@@ -118,8 +119,10 @@ function RelEstoque() {
     ['Código', 'Material', 'Marca', 'Modelo', 'C.A.', 'Unidade', 'Disponível', 'Emprestado', 'Total', 'Mínimo', 'Preço unitário', 'Situação'],
     lista.map((m) => [m.codigo, m.nome, m.marca, m.modelo, m.ca, m.unidade, m.quantidadeDisponivel, m.quantidadeEmprestada, m.quantidadeTotal, m.quantidadeMinima, m.precoUnitario, SITUACOES_MATERIAL[m.situacao]?.label]))
 
+  const { usuario } = useAuth()
   const subtitulo = useSubtitulo(campos, filtros, lista.length)
   const excel = () => baixarExcel({
+    cores: lerCores(usuario?.empresaCores),
     arquivo: 'posicao-de-estoque', aba: 'Posição de estoque', titulo: 'Posição de estoque', subtitulo,
     colunas: [
       { cabecalho: 'Código', chave: 'codigo', largura: 11 },
@@ -190,8 +193,10 @@ function RelMovimentacoes() {
     ['Data', 'Código', 'Material', 'Tipo', 'Quantidade', 'Saldo após', 'Responsável', 'Recebedor', 'Setor', 'Fornecedor', 'Preço unitário', 'Observação'],
     lista.map((m) => [formatarDataHora(m.dataMovimentacao), m.material?.codigo, m.material?.nome, TIPOS_MOVIMENTACAO[m.tipo]?.label, m.quantidade, m.saldoApos, m.responsavel, m.destinatario, m.setor, m.fornecedor?.nome, m.precoUnitario, m.observacao]))
 
+  const { usuario } = useAuth()
   const subtitulo = useSubtitulo(campos, filtros, lista.length)
   const excel = () => baixarExcel({
+    cores: lerCores(usuario?.empresaCores),
     arquivo: 'movimentacoes', aba: 'Movimentações', titulo: 'Relatório de movimentações', subtitulo,
     colunas: [
       { cabecalho: 'Data e hora', chave: 'data', largura: 18, formato: 'datahora' },
@@ -263,8 +268,10 @@ function RelEmprestimos() {
     ['Nº', 'Código', 'Material', 'Retirado por', 'Setor', 'Responsável', 'Emprestado em', 'Previsão', 'Quantidade', 'Devolvido', 'Pendente', 'Situação'],
     lista.map((e) => [e.id, e.material?.codigo, e.material?.nome, e.tomador, e.setor, e.responsavelEntrega, formatarData(e.dataEmprestimo), formatarData(e.dataPrevistaDevolucao), e.quantidade, e.quantidadeDevolvida, e.quantidadePendente, SITUACOES_EMPRESTIMO[e.situacao]?.label]))
 
+  const { usuario } = useAuth()
   const subtitulo = useSubtitulo(campos, filtros, lista.length)
   const excel = () => baixarExcel({
+    cores: lerCores(usuario?.empresaCores),
     arquivo: 'emprestimos', aba: 'Empréstimos', titulo: 'Relatório de empréstimos', subtitulo,
     colunas: [
       { cabecalho: 'Nº', chave: 'id', largura: 8, formato: 'inteiro', alinhar: 'center' },

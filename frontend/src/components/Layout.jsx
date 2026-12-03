@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { api, mensagemDeErro } from '../api/api.js'
 import Modal from './Modal.jsx'
 import InatividadeAviso from './InatividadeAviso.jsx'
+import NomeEmpresa from './NomeEmpresa.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
 
 // Menu em árvore (como um explorador de arquivos). Cada grupo abre/fecha pela setinha;
@@ -167,7 +168,12 @@ export default function Layout() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <div className="mark">{usuario?.empresaNome || 'Almoxarifado'}</div>
+          {usuario?.empresaCores ? (
+            // Com cores da marca, o nome vai numa placa branca: preto e azul sumiriam no menu escuro.
+            <div className="mark mark-placa"><NomeEmpresa nome={usuario.empresaNome} cores={usuario.empresaCores} /></div>
+          ) : (
+            <div className="mark">{usuario?.empresaNome || 'Almoxarifado'}</div>
+          )}
         </div>
         <MenuArvore pathname={pathname} search={search} admin={usuario?.papel === 'ADMIN'} />
         <div className="sidebar-footer">

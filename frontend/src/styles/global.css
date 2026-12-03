@@ -826,3 +826,14 @@ tbody tr:hover { background: #FBFAF6; }
 
 .check-linha { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; margin: 4px 0 14px; padding: 0; }
 .check-linha input { width: auto; }
+
+/* Nome da empresa com as cores da marca: placa branca no topo do menu escuro */
+.sidebar-brand .mark.mark-placa {
+  background: #fff;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #111;
+}
+.doc-empresa { font-weight: 700; font-size: 26px; }

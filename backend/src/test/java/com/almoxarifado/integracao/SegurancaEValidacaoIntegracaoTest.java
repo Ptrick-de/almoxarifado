@@ -64,6 +64,8 @@ class SegurancaEValidacaoIntegracaoTest {
 
         Empresa a = criarEmpresa("Empresa A");
         Empresa b = criarEmpresa("Empresa B");
+        b.setCoresNome("#D0222B,#111111");
+        empresaRepository.save(b);
         criarUsuario("admin.a", a, Papel.ADMIN, true);
         criarUsuario("operador.a", a, Papel.OPERADOR, true);
         criarUsuario("admin.b", b, Papel.ADMIN, true);
@@ -111,7 +113,15 @@ class SegurancaEValidacaoIntegracaoTest {
         MvcResult r = tentarLogin("admin.b", SENHA).andExpect(status().isOk()).andReturn();
         JsonNode corpo = ler(r);
         assertThat(corpo.get("empresaNome").asText()).isEqualTo("Empresa B");
+        assertThat(corpo.get("empresaCores").asText()).isEqualTo("#D0222B,#111111");
         assertThat(corpo.get("papel").asText()).isEqualTo("ADMIN");
+    }
+
+    @Test
+    void empresaSemCoresNaoQuebraOLogin() throws Exception {
+        JsonNode corpo = ler(tentarLogin("admin.a", SENHA).andExpect(status().isOk()).andReturn());
+        assertThat(corpo.get("empresaNome").asText()).isEqualTo("Empresa A");
+        assertThat(corpo.get("empresaCores").isNull()).isTrue();
     }
 
     @Test
